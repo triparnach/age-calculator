@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A simple age calculator that shows your age in years, months, and days."
+    />
+    <title>Age Calculator</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <section class="calculator" aria-labelledby="page-title">
+        <p class="eyebrow">A little perspective</p>
+        <h1 id="page-title">Age Calculator</h1>
+        <p class="intro">Find out exactly how long you’ve been here.</p>
+
+        <form id="age-form" novalidate>
+          <label for="birthdate">Your date of birth</label>
+          <input
+            id="birthdate"
+            name="birthdate"
+            type="text"
+            placeholder="Choose your date of birth"
+            autocomplete="bday"
+            aria-describedby="date-hint form-message"
+            required
+          />
+          <p id="date-hint" class="hint">Select a date from the calendar.</p>
+
+          <button class="submit-button" type="submit">Calculate age</button>
+        </form>
+
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+
+        <section id="result" class="result" aria-live="polite" hidden>
+          <h2>Your age</h2>
+          <div class="age-grid">
+            <div class="age-unit">
+              <span id="years" class="age-number">0</span>
+              <span class="age-label">years</span>
+            </div>
+            <div class="age-unit">
+              <span id="months" class="age-number">0</span>
+              <span class="age-label">months</span>
+            </div>
+            <div class="age-unit">
+              <span id="days" class="age-number">0</span>
+              <span class="age-label">days</span>
+            </div>
+          </div>
+          <p id="result-caption" class="result-caption"></p>
+        </section>
+      </section>
+
+      <footer class="footer">Built with JavaScript and Luxon</footer>
+    </main>
+  </body>
+</html>
