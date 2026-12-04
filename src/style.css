@@ -1,0 +1,252 @@
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+  color: #1c2b25;
+  background: #eef3f0;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+
+  --green: #1f6f5c;
+  --green-dark: #195b4c;
+  --muted: #68776f;
+  --border: #e1e9e4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 12% 15%, #dcebe3 0, transparent 34rem),
+    radial-gradient(ellipse at 88% 85%, #e6eee9 0, transparent 30rem),
+    #eef3f0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.page {
+  display: grid;
+  min-height: 100vh;
+  grid-template-rows: 1fr auto;
+  gap: 1.5rem;
+  padding: 2rem 1rem 1.25rem;
+}
+
+.calculator {
+  width: min(100%, 40rem);
+  align-self: center;
+  justify-self: center;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border: 1px solid var(--border);
+  border-radius: 1.75rem;
+  background: #fff;
+  box-shadow: 0 1.5rem 4rem rgb(28 54 41 / 10%);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #77b69a;
+  content: "";
+}
+
+h1 {
+  margin: 0.9rem 0 0;
+  font-size: clamp(2.6rem, 8vw, 4rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.intro {
+  max-width: 34rem;
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+form {
+  margin-top: 2.25rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.65rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid #d5e0da;
+  border-radius: 0.85rem;
+  outline: none;
+  background: #f8faf9;
+  color: #1c2b25;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+input::placeholder {
+  color: #89968f;
+}
+
+input:hover {
+  border-color: #afc4b8;
+}
+
+input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 4px rgb(31 111 92 / 13%);
+}
+
+.hint {
+  margin: 0.55rem 0 1.2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.submit-button {
+  width: 100%;
+  min-height: 3.5rem;
+  border: 0;
+  border-radius: 0.85rem;
+  background: var(--green);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.submit-button:hover {
+  transform: translateY(-1px);
+  background: var(--green-dark);
+}
+
+.submit-button:focus-visible {
+  outline: 3px solid #83bea4;
+  outline-offset: 3px;
+}
+
+.form-message {
+  min-height: 1.35rem;
+  margin: 0.75rem 0 0;
+  color: #a33636;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.result {
+  margin-top: 1.25rem;
+  padding: 1.4rem;
+  border: 1px solid #dcebe3;
+  border-radius: 1.1rem;
+  background: #f1f8f4;
+}
+
+.result h2 {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+}
+
+.age-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.age-unit {
+  min-width: 0;
+  padding: 1rem 0.45rem;
+  border: 1px solid #e5eee8;
+  border-radius: 0.8rem;
+  background: #fff;
+  text-align: center;
+}
+
+.age-number {
+  display: block;
+  color: var(--green);
+  font-size: clamp(1.6rem, 6vw, 2.25rem);
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.age-label {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+  text-transform: uppercase;
+}
+
+.result-caption {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.footer {
+  justify-self: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.qs-datepicker-container {
+  z-index: 10;
+}
+
+@media (max-width: 420px) {
+  .page {
+    padding: 1rem 0.75rem;
+  }
+
+  .calculator {
+    padding: 1.4rem;
+    border-radius: 1.25rem;
+  }
+
+  .age-grid {
+    gap: 0.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
